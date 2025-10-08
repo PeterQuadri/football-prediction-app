@@ -607,7 +607,8 @@ body {
   }
 
   .nav-links {
-    gap: var(--spacing-lg);
+    gap: var(--spacing-md);
+    font-size: 0.8rem;
   }
 
   .hero-section,
@@ -632,22 +633,59 @@ body {
 }
 
 @media (max-width: 480px) {
+  .nav-content {
+    padding: 0 var(--spacing-sm);
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
   .brand-title {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.65rem;
   }
 
   .nav-links {
     display: flex;
-    gap: var(--spacing-md);
-    font-size: 0.8rem;
+    gap: var(--spacing-sm);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    padding: var(--spacing-xs);
+  }
+
+  .hero-section,
+  .results-section {
+    padding: var(--spacing-lg) var(--spacing-sm);
   }
 
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
   .hero-description {
-    font-size: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .prediction-panel,
+  .prediction-card,
+  .probabilities-card,
+  .analytics-card {
+    padding: var(--spacing-md);
+  }
+
+  .status {
+    padding: var(--spacing-md);
   }
 }
 
