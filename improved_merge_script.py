@@ -7,7 +7,7 @@ import os
 from datetime import datetime
 
 # ==== CONFIG ====
-csv1 = r"D:\DOCUMENTS\RAIN\AIML\First_semester\Project\fbproject\Matches.csv"
+csv1 = "merged_matches.csv"
 csv2 = r"D:\DOCUMENTS\RAIN\AIML\First_semester\big5_leagues_2025_26_features.csv"
 output_csv = "merged_matches.csv"
 output_csv_gz = "merged_matches.csv.gz"
