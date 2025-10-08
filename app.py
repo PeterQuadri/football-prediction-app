@@ -19,8 +19,8 @@ logger = logging.getLogger(__name__)
 # Initialize feature compiler and model
 try:
     feature_compiler = FeatureCompiler(
-        csv_path=r'D:\DOCUMENTS\RAIN\AIML\First_semester\Project\fbproject\big5_leagues_2025_26_features.csv',
-        historical_csv_path=r'D:\DOCUMENTS\RAIN\AIML\First_semester\Project\fbproject\merged_matches.csv.gz'
+        csv_path='big5_leagues_2025_26_features.csv',
+        historical_csv_path='merged_matches.csv.gz'
     )
     
     # Load the trained model
