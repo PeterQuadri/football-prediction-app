@@ -637,7 +637,9 @@ body {
   }
 
   .nav-links {
-    display: none;
+    display: flex;
+    gap: var(--spacing-md);
+    font-size: 0.8rem;
   }
 
   .hero-title {
