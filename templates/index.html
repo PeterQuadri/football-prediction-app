@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Analytics Pro - Big 5 Leagues</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="nav-header">
+            <div class="nav-content">
+                <div class="brand">
+                    <h1 class="brand-title">FOOTBALL<span class="brand-accent">PRO</span></h1>
+                    <span class="brand-subtitle">BIG 5 LEAGUES ANALYTICS</span>
+                </div>
+                <div class="nav-links">
+                    <span class="nav-link active" data-view="predictor">PREDICTOR</span>
+                    <span class="nav-link" data-view="historical">HISTORICAL</span>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        PREDICT MATCH
+                        <span class="hero-highlight">OUTCOMES</span>
+                        WITH AI PRECISION
+                    </h1>
+                    <p class="hero-description">
+                        Advanced machine learning algorithms analyze team performance, 
+                        historical data, and statistical patterns to deliver accurate predictions.
+                    </p>
+                </div>
+                
+                <!-- Prediction Panel -->
+                <div class="prediction-panel" id="predictionPanel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">MATCH PREDICTOR</h2>
+                        <div class="panel-indicator">
+                            <span class="indicator-dot"></span>
+                            <span class="indicator-text">LIVE</span>
+                        </div>
+                    </div>
+                    
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="teams-input">
+                            <div class="team-input-group">
+                                <label class="input-label">SELECT LEAGUE</label>
+                                <select id="predLeagueSelect" class="team-input" required>
+                                    <option value="">Choose a league...</option>
+                                    <option value="premier_league">Premier League</option>
+                                    <option value="la_liga">La Liga</option>
+                                    <option value="serie_a">Serie A</option>
+                                    <option value="bundesliga">Bundesliga</option>
+                                    <option value="ligue_1">Ligue 1</option>
+                                </select>
+                            </div>
+
+                            <div class="team-input-group">
+                                <label class="input-label">HOME TEAM</label>
+                                <select id="homeTeam" name="home_team" class="team-input" required disabled>
+                                    <option value="">Select league first...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="vs-divider">
+                                <span class="vs-text">VS</span>
+                            </div>
+                            
+                            <div class="team-input-group">
+                                <label class="input-label">AWAY TEAM</label>
+                                <select id="awayTeam" name="away_team" class="team-input" required disabled>
+                                    <option value="">Select league first...</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="predictBtn" class="predict-button">
+                            <span class="btn-text">ANALYZE MATCH</span>
+                            <span class="btn-arrow">→</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <div class="spinner-ring"></div>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Historical Panel with Dropdowns -->
+                <div class="prediction-panel" id="historicalPanel" style="display: none;">
+                    <div class="panel-header">
+                        <h2 class="panel-title">HISTORICAL MATCHES</h2>
+                        <div class="panel-indicator">
+                            <span class="indicator-dot"></span>
+                            <span class="indicator-text">ARCHIVE</span>
+                        </div>
+                    </div>
+                    
+                    <form id="historicalForm" class="prediction-form">
+                        <div class="teams-input">
+                            <div class="team-input-group">
+                                <label class="input-label">SELECT LEAGUE</label>
+                                <select id="histLeagueSelect" class="team-input" required>
+                                    <option value="">Choose a league...</option>
+                                    <option value="premier_league">Premier League</option>
+                                    <option value="la_liga">La Liga</option>
+                                    <option value="serie_a">Serie A</option>
+                                    <option value="bundesliga">Bundesliga</option>
+                                    <option value="ligue_1">Ligue 1</option>
+                                </select>
+                            </div>
+
+                            <div class="team-input-group">
+                                <label class="input-label">HOME TEAM</label>
+                                <select id="histHomeTeam" name="home_team" class="team-input" required disabled>
+                                    <option value="">Select league first...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="vs-divider">
+                                <span class="vs-text">VS</span>
+                            </div>
+                            
+                            <div class="team-input-group">
+                                <label class="input-label">AWAY TEAM</label>
+                                <select id="histAwayTeam" name="away_team" class="team-input" required disabled>
+                                    <option value="">Select league first...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="teams-input" style="margin-top: var(--spacing-lg);">
+                            <div class="team-input-group">
+                                <label class="input-label">START DATE (OPTIONAL)</label>
+                                <input type="date" id="startDate" name="start_date" class="team-input">
+                            </div>
+                            
+                            <div class="team-input-group">
+                                <label class="input-label">END DATE (OPTIONAL)</label>
+                                <input type="date" id="endDate" name="end_date" class="team-input">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="historicalBtn" class="predict-button">
+                            <span class="btn-text">SEARCH HISTORY</span>
+                            <span class="btn-arrow">→</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <div class="spinner-ring"></div>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Status Display - Added here at bottom of hero section -->
+                <div class="status">
+                    <p>📅 Last Data Update: {{ status.last_data_update or 'N/A' }}</p>
+                    <p>🤖 Last Model Update: {{ status.last_model_update or 'N/A' }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="results-section" style="display: none;">
+            <div class="results-container">
+                <div class="prediction-card">
+                    <div class="card-header">
+                        <h3 class="card-title">PREDICTION RESULTS</h3>
+                        <div class="confidence-badge">
+                            <span class="confidence-label">CONFIDENCE</span>
+                            <span class="confidence-value" id="confidenceScore">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-outcome">
+                        <h2 id="predictionText" class="outcome-text"></h2>
+                    </div>
+                </div>
+
+                <div class="probabilities-card">
+                    <h3 class="card-title">MATCH PROBABILITIES</h3>
+                    
+                    <div class="prob-visualization">
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span class="prob-label">HOME WIN</span>
+                                <span class="prob-value" id="homeWinProb">--</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-fill home-win" id="homeWinBar"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span class="prob-label">DRAW</span>
+                                <span class="prob-value" id="drawProb">--</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-fill draw" id="drawBar"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span class="prob-label">AWAY WIN</span>
+                                <span class="prob-value" id="awayWinProb">--</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-fill away-win" id="awayWinBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3 class="card-title">ANALYTICAL FEATURES</h3>
+                    <div id="featuresGrid" class="features-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historicalResults" class="results-section" style="display: none;">
+            <div class="results-container">
+                <div class="analytics-card" style="grid-column: 1 / -1;">
+                    <h3 class="card-title">HISTORICAL MATCHES</h3>
+                    <div id="historicalMatchesContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <div id="error" class="error-overlay" style="display: none;">
+            <div class="error-content">
+                <div class="error-icon">⚠</div>
+                <div class="error-message"></div>
+                <button class="error-close" onclick="document.getElementById('error').style.display='none'">
+                    DISMISS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

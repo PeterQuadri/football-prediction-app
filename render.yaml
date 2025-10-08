@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: football-prediction-app
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+
+  # Weekly data update job
+  - type: cron
+    name: weekly-update
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    schedule: "0 6 * * MON"   # Every Monday at 6 AM UTC
+    startCommand: >
+      python big5_scraper_weekly.py &&
+      python improved_merge_script.py
+
+  # Model retraining job
+  - type: cron
+    name: retrain-model
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    schedule: "0 6 */35 * *"  # Every 35 days (approx 5 weeks)
+    startCommand: "python train_model.py"
